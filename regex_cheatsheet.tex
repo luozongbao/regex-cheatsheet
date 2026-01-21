@@ -1,0 +1,212 @@
+%! TEX TS-program = xelatex
+%! TEX encoding = UTF-8 Unicode
+\documentclass[a4paper,10pt]{article}
+\usepackage[landscape,margin=1cm]{geometry}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{booktabs}
+
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{1cm}
+
+\definecolor{headercolor}{RGB}{51,102,187}
+\definecolor{sectioncolor}{RGB}{70,130,180}
+
+\newcommand{\header}[1]{%
+    \begin{center}
+    \colorbox{headercolor}{\textcolor{white}{\Large\textbf{#1}}}
+    \end{center}
+    \vspace{2mm}
+}
+
+\newcommand{\sect}[1]{%
+    \textcolor{sectioncolor}{\textbf{#1}}\\[-1mm]
+    \rule{\columnwidth}{0.4pt}\\[1mm]
+}
+
+\begin{document}
+
+\header{Regular Expression (Regex) Cheat Sheet}
+
+\begin{multicols}{3}
+\small
+
+\sect{Character Classes}
+\begin{tabular}{@{}ll@{}}
+\texttt{.} & Any character except newline \\
+\texttt{\textbackslash d} & Digit (0-9) \\
+\texttt{\textbackslash D} & Not a digit \\
+\texttt{\textbackslash w} & Word char (a-z, A-Z, 0-9, \_) \\
+\texttt{\textbackslash W} & Not a word character \\
+\texttt{\textbackslash s} & Whitespace (space, tab, newline) \\
+\texttt{\textbackslash S} & Not whitespace \\
+\texttt{[abc]} & Any of a, b, or c \\
+\texttt{[a-z]} & Character between a and z \\
+\texttt{[\^{}abc]} & Not a, b, or c \\
+\end{tabular}
+
+\vspace{3mm}
+\sect{Anchors}
+\begin{tabular}{@{}ll@{}}
+\texttt{\^{}} & Start of string/line \\
+\texttt{\$} & End of string/line \\
+\texttt{\textbackslash b} & Word boundary \\
+\texttt{\textbackslash B} & Not a word boundary \\
+\texttt{\textbackslash A} & Start of string \\
+\texttt{\textbackslash Z} & End of string \\
+\end{tabular}
+
+\vspace{3mm}
+\sect{Quantifiers}
+\begin{tabular}{@{}ll@{}}
+\texttt{*} & 0 or more (greedy) \\
+\texttt{+} & 1 or more (greedy) \\
+\texttt{?} & 0 or 1 (optional) \\
+\texttt{\{n\}} & Exactly n times \\
+\texttt{\{n,\}} & n or more times \\
+\texttt{\{n,m\}} & Between n and m times \\
+\texttt{*?} & 0 or more (lazy) \\
+\texttt{+?} & 1 or more (lazy) \\
+\texttt{??} & 0 or 1 (lazy) \\
+\end{tabular}
+
+\vspace{3mm}
+\sect{Groups \& Lookaround}
+\begin{tabular}{@{}ll@{}}
+\texttt{(abc)} & Capture group \\
+\texttt{(?:abc)} & Non-capturing group \\
+\texttt{(?<name>abc)} & Named capture group \\
+\texttt{\textbackslash 1} & Backreference to group 1 \\
+\texttt{(?=abc)} & Positive lookahead \\
+\texttt{(?!abc)} & Negative lookahead \\
+\texttt{(?<=abc)} & Positive lookbehind \\
+\texttt{(?<!abc)} & Negative lookbehind \\
+\end{tabular}
+
+\columnbreak
+
+\sect{Special Characters}
+\begin{tabular}{@{}ll@{}}
+\texttt{\textbackslash} & Escape special character \\
+\texttt{|} & Alternation (OR) \\
+\texttt{()} & Group \\
+\texttt{[]} & Character class \\
+\texttt{\textbackslash n} & Newline \\
+\texttt{\textbackslash r} & Carriage return \\
+\texttt{\textbackslash t} & Tab \\
+\texttt{\textbackslash 0} & Null character \\
+\texttt{\textbackslash xhh} & Hex character hh \\
+\texttt{\textbackslash uhhhh} & Unicode character hhhh \\
+\end{tabular}
+
+\vspace{3mm}
+\sect{Flags/Modifiers}
+\begin{tabular}{@{}ll@{}}
+\texttt{i} & Case insensitive \\
+\texttt{g} & Global match (all occurrences) \\
+\texttt{m} & Multiline mode \\
+\texttt{s} & Dot matches newline \\
+\texttt{x} & Ignore whitespace \\
+\texttt{u} & Unicode mode \\
+\end{tabular}
+
+\vspace{3mm}
+\sect{Common Patterns}
+\begin{tabular}{@{}ll@{}}
+\texttt{\textbackslash d\{3\}-\textbackslash d\{3\}-\textbackslash d\{4\}} & Phone: 123-456-7890 \\
+\texttt{[\^{}@]+@[\^{}@]+\textbackslash .[\^{}@]+} & Email (simple) \\
+\texttt{\textbackslash d\{1,3\}(\textbackslash .\textbackslash d\{1,3\})\{3\}} & IP address \\
+\texttt{https?://[\^{}\textbackslash s]+} & URL \\
+\texttt{\#[\^{}0-9a-fA-F]\{6\}} & Hex color \\
+\texttt{\textbackslash d\{4\}-\textbackslash d\{2\}-\textbackslash d\{2\}} & Date: YYYY-MM-DD \\
+\end{tabular}
+
+\vspace{3mm}
+\sect{POSIX Classes}
+\begin{tabular}{@{}ll@{}}
+\texttt{[:alnum:]} & Alphanumeric \\
+\texttt{[:alpha:]} & Alphabetic \\
+\texttt{[:digit:]} & Digits \\
+\texttt{[:lower:]} & Lowercase \\
+\texttt{[:upper:]} & Uppercase \\
+\texttt{[:space:]} & Whitespace \\
+\texttt{[:punct:]} & Punctuation \\
+\end{tabular}
+
+\columnbreak
+
+\sect{Examples}
+\textbf{Match email:}\\
+\texttt{[\^{}@\textbackslash s]+@[\^{}@\textbackslash s]+\textbackslash .[\^{}@\textbackslash s]+}
+
+\vspace{2mm}
+\textbf{Match URL:}\\
+\texttt{https?://(?:www\textbackslash .)?[\^{}\textbackslash s]+}
+
+\vspace{2mm}
+\textbf{Match phone (US):}\\
+\texttt{(\textbackslash d\{3\})[\textbackslash s-]?\textbackslash d\{3\}[\textbackslash s-]?\textbackslash d\{4\}}
+
+\vspace{2mm}
+\textbf{Match password (8+ chars, 1 digit):}\\
+\texttt{(?=.*\textbackslash d).+\{8,\}}
+
+\vspace{2mm}
+\textbf{Extract HTML tags:}\\
+\texttt{<([\^{}>]+)>}
+
+\vspace{2mm}
+\textbf{Match IPv4:}\\
+\texttt{(\textbackslash d\{1,3\}\textbackslash .)\{3\}\textbackslash d\{1,3\}}
+
+\vspace{2mm}
+\textbf{Remove extra spaces:}\\
+\texttt{\textbackslash s+} → replace with single space
+
+\vspace{2mm}
+\textbf{Match words with 3-5 letters:}\\
+\texttt{\textbackslash b\textbackslash w\{3,5\}\textbackslash b}
+
+\vspace{3mm}
+\sect{Tips \& Tricks}
+• Use \texttt{(?:...)} for grouping without capture\\
+• Lazy quantifiers (\texttt{*?}, \texttt{+?}) match minimum\\
+• Test regex at regex101.com or regexr.com\\
+• Escape special chars: \texttt{\textbackslash . \textbackslash * \textbackslash + \textbackslash ? \textbackslash [ \textbackslash ]}\\
+• Use raw strings in code: \texttt{r"\textbackslash d+"} (Python)\\
+• Lookaheads don't consume characters\\
+• \texttt{\textbackslash b} useful for whole word matching
+
+\vspace{3mm}
+\sect{Performance}
+• Avoid nested quantifiers: \texttt{(a+)+}\\
+• Use specific patterns over \texttt{.*}\\
+• Anchor patterns when possible\\
+• Use character classes over alternation\\
+• Compile regex for repeated use
+
+\end{multicols}
+
+\vfill
+\begin{minipage}[t]{0.45\textwidth}
+\footnotesize
+\textbf{Version:} 1.0 | \textbf{Date:} \today
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\footnotesize
+\raggedleft
+\textbf{Author:} Atipat Lorwongam
+\end{minipage}
+
+\end{document}
+
+\end{document}
